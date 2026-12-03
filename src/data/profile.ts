@@ -78,6 +78,29 @@ export const PROJECTS: Project[] = [
   { name: 'Health records and data', photo: 'sky' },
 ]
 
+// Websites built for clients, listed under the systems above. Hovering a line shows a
+// screenshot of the site (images in public/images/sites/); on phones it shows inline.
+export interface Site {
+  name: string
+  what: string
+  href: string
+  shot: string
+}
+export const SITES: Site[] = [
+  {
+    name: 'Deebah Accountancy',
+    what: 'Website for an accounting and tax firm in Kampala',
+    href: 'https://www.deebahaccountancy.com/',
+    shot: 'deebah.webp',
+  },
+  {
+    name: 'The Lowkey Creative',
+    what: 'Portfolio for a graphic designer, with a draggable wall of work',
+    href: 'https://thelowkeycreative.pages.dev/',
+    shot: 'lowkey.webp',
+  },
+]
+
 export interface WorkArea {
   title: string
   items: { name: string; href?: string }[]

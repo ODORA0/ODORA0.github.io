@@ -8,6 +8,7 @@ import {
   PHOTOS,
   PROFILE,
   PROJECTS,
+  SITES,
   WORK,
   type MarqueeItem,
   type PhotoKey,
@@ -236,6 +237,26 @@ function Work() {
               ) : (
                 inner
               )}
+            </li>
+          )
+        })}
+      </ul>
+      <h3 className="pop-sites-title">Websites I've built</h3>
+      <ul className="pop-projects pop-sites" aria-label="Websites I've built">
+        {SITES.map((s) => {
+          const shot = `${BASE}images/sites/${s.shot}`
+          return (
+            <li className="pop-project pop-project--site" key={s.href} data-photo={shot} data-kind="shot">
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                <span className="pop-rule" aria-hidden="true" />
+                <span className="pop-project-name" data-scramble>
+                  {s.name}
+                </span>
+                <span className="pop-site-what">
+                  {s.what} <span aria-hidden="true">↗</span>
+                </span>
+                <img className="pop-site-shot" src={shot} alt={`Home page of ${s.name}`} loading="lazy" />
+              </a>
             </li>
           )
         })}

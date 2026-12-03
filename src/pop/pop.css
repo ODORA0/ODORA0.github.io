@@ -753,3 +753,68 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- websites I've built ---------- */
+.pop-sites-title {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 4px;
+  color: var(--cobalt);
+}
+.pop-project--site > a {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 32px;
+  padding-bottom: 8px;
+}
+.pop-project--site .pop-rule {
+  grid-column: 1 / -1;
+}
+.pop-project--site .pop-project-name {
+  font-size: clamp(28px, 3.8vw, 56px);
+}
+.pop-site-what {
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.75;
+  justify-self: end;
+  text-align: right;
+}
+/* The inline screenshot is for phones; on desktop the hover preview shows it. */
+.pop-site-shot {
+  display: none;
+}
+.pop-preview.is-shot {
+  width: 340px;
+  height: 212px;
+}
+.pop-preview.is-shot img {
+  object-fit: cover;
+  object-position: top;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  filter: none;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+@media (max-width: 760px) {
+  .pop-project--site > a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pop-site-what {
+    justify-self: start;
+    text-align: left;
+  }
+  .pop-site-shot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    margin: 14px 0 10px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+}

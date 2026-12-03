@@ -168,6 +168,8 @@ export function useMotion(root: RefObject<HTMLDivElement>) {
           const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 90%' } })
           tl.from(row.querySelector('.pop-rule'), { scaleX: 0, duration: 0.8, ease: 'expo.inOut' })
           tl.from(row.querySelector('.pop-project-name'), { yPercent: 60, opacity: 0, duration: 0.7, ease: 'expo.out' }, 0.2)
+          const extra = row.querySelectorAll('.pop-site-what, .pop-site-shot')
+          if (extra.length) tl.from(extra, { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'expo.out' }, 0.35)
         })
 
         // ---------- rules draw across, then their content arrives ----------
@@ -267,7 +269,7 @@ export function useMotion(root: RefObject<HTMLDivElement>) {
         })
 
         // A photo follows the mouse over the project list and leans with its movement.
-        const list = q('.pop-projects')[0] as HTMLElement
+        const lists = q('.pop-projects') as HTMLElement[]
         const preview = q('.pop-preview')[0] as HTMLElement
         const previewImg = preview.querySelector('img') as HTMLImageElement
         // Sits up and to the right of the pointer so it never covers the line being hovered.
@@ -285,17 +287,23 @@ export function useMotion(root: RefObject<HTMLDivElement>) {
         const onEnterRow = (e: Event) => {
           const src = (e.currentTarget as HTMLElement).dataset.photo
           if (src && previewImg.getAttribute('src') !== src) previewImg.src = src
+          // Site rows show a framed screenshot instead of a cut-out photo.
+          preview.classList.toggle('is-shot', (e.currentTarget as HTMLElement).dataset.kind === 'shot')
           gsap.to(preview, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2)', overwrite: 'auto' })
         }
         const onLeaveList = () => gsap.to(preview, { autoAlpha: 0, scale: 0.6, duration: 0.25, overwrite: 'auto' })
         const rows = q('.pop-project') as HTMLElement[]
         rows.forEach((r) => r.addEventListener('mouseenter', onEnterRow))
-        list.addEventListener('pointermove', onMove)
-        list.addEventListener('mouseleave', onLeaveList)
+        lists.forEach((l) => {
+          l.addEventListener('pointermove', onMove)
+          l.addEventListener('mouseleave', onLeaveList)
+        })
         cleanups.push(() => {
           rows.forEach((r) => r.removeEventListener('mouseenter', onEnterRow))
-          list.removeEventListener('pointermove', onMove)
-          list.removeEventListener('mouseleave', onLeaveList)
+          lists.forEach((l) => {
+            l.removeEventListener('pointermove', onMove)
+            l.removeEventListener('mouseleave', onLeaveList)
+          })
         })
         return () => cleanups.forEach((c) => c())
       })
