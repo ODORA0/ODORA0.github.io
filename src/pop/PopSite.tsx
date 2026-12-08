@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import {
   ABOUT,
   CODE,
@@ -11,6 +11,7 @@ import {
   SITES,
   WORK,
   type MarqueeItem,
+  type Photo,
   type PhotoKey,
 } from '../data/profile'
 import { useMotion } from './motion'
@@ -18,15 +19,44 @@ import './pop.css'
 
 const BASE = import.meta.env.BASE_URL
 const PHOTO = `${BASE}images/odora-cutout.webp`
+const PHOTO_SM = `${BASE}images/odora-cutout-sm.webp`
 const cutSrc = (k: PhotoKey) => `${BASE}images/gallery/${PHOTOS[k].cut}`
+const photo = (k: PhotoKey): Photo => PHOTOS[k]
+// The phone-sized copy when there is one (used for the small Work hover preview too).
+const smSrc = (k: PhotoKey) => {
+  const sm = photo(k).sm
+  return sm ? `${BASE}images/gallery/${sm}` : cutSrc(k)
+}
+// srcset for a cut-out: the 640px copy plus the full size.
+const cutSet = (k: PhotoKey) => {
+  const p = photo(k)
+  return p.sm ? `${smSrc(k)} 640w, ${cutSrc(k)} ${p.w}w` : undefined
+}
 const headSrc = (k: PhotoKey) => `${BASE}images/gallery/${PHOTOS[k].head}`
 
 // A cut-out photo standing in front of a coloured shape, head breaking out over its top.
-function PopOut({ photo, variant }: { photo: PhotoKey; variant: 'about' | 'contact' }) {
+// Rough rendered widths, so phones pick the 640px copy (see pop.css for the box sizes).
+const OUT_SIZES = {
+  about: '(max-width: 760px) 340px, 540px',
+  contact: '(max-width: 760px) 280px, 430px',
+}
+
+function PopOut({ photo: k, variant }: { photo: PhotoKey; variant: 'about' | 'contact' }) {
+  const p = photo(k)
   return (
     <div className={`pop-out pop-out--${variant}`} data-tilt>
       <span className="pop-out-bg" aria-hidden="true" />
-      <img src={cutSrc(photo)} alt={PHOTOS[photo].alt} loading="lazy" draggable={false} />
+      <img
+        src={cutSrc(k)}
+        srcSet={cutSet(k)}
+        sizes={OUT_SIZES[variant]}
+        width={p.w}
+        height={p.h}
+        alt={p.alt}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
     </div>
   )
 }
@@ -77,6 +107,9 @@ function Hero() {
       <img
         className="pop-me"
         src={PHOTO}
+        srcSet={`${PHOTO_SM} 640w, ${PHOTO} 933w`}
+        // The photo is 92% of the hero's height (74% on phones) at a 933:1600 ratio.
+        sizes="(max-width: 760px) 44vh, 54vh"
         alt={PROFILE.photoAlt}
         width={933}
         height={1600}
@@ -147,6 +180,7 @@ function CodeCard() {
 function About() {
   return (
     <section className="pop-about" id="about">
+      <h2 className="pop-sr">About</h2>
       <p className="pop-about-head" aria-label={ABOUT.headline}>
         {ABOUT.headline.split(' ').map((w, i) => (
           <span className="pop-word" aria-hidden="true" key={i}>
@@ -175,7 +209,16 @@ function MarqueeRow({ items, kind }: { items: MarqueeItem[]; kind: 'a' | 'b' }) 
             <span className="pop-marquee-star">✦</span>
           </span>
         ) : (
-          <img className="pop-marquee-photo" key={i} src={headSrc(it.photo)} alt="" loading="lazy" />
+          <img
+            className="pop-marquee-photo"
+            key={i}
+            src={headSrc(it.photo)}
+            width={200}
+            height={200}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         ),
       )}
     </span>
@@ -229,7 +272,7 @@ function Work() {
             </>
           )
           return (
-            <li className="pop-project" key={p.name} data-photo={cutSrc(p.photo)}>
+            <li className="pop-project" key={p.name} data-photo={smSrc(p.photo)}>
               {p.href ? (
                 <a href={p.href} target="_blank" rel="noopener noreferrer">
                   {inner}
@@ -255,7 +298,15 @@ function Work() {
                 <span className="pop-site-what">
                   {s.what} <span aria-hidden="true">↗</span>
                 </span>
-                <img className="pop-site-shot" src={shot} alt={`Home page of ${s.name}`} loading="lazy" />
+                <img
+                  className="pop-site-shot"
+                  src={shot}
+                  width={880}
+                  height={550}
+                  alt={`Home page of ${s.name}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
             </li>
           )
@@ -312,6 +363,7 @@ function Contact() {
   const [user, domain] = PROFILE.email.split('@')
   return (
     <section className="pop-contact" id="contact">
+      <h2 className="pop-sr">Contact</h2>
       <p className="pop-contact-prompt">{CONTACT.prompt}</p>
       <a className="pop-mail" href={`mailto:${PROFILE.email}`} aria-label={`Email ${PROFILE.email}`}>
         <span className="pop-mail-part" aria-hidden="true">
@@ -330,7 +382,7 @@ function Contact() {
             </a>
           ))}
         </nav>
-        <span>
+        <span suppressHydrationWarning>
           © {new Date().getFullYear()} {PROFILE.name}
         </span>
       </footer>
@@ -341,6 +393,11 @@ function Contact() {
 export default function PopSite() {
   const root = useRef<HTMLDivElement>(null)
   useMotion(root)
+  // index.html hides the pre-rendered page until the animations have set their starting
+  // states, so it doesn't flash fully drawn and then jump. Runs right after useMotion's setup.
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('js-loading')
+  }, [])
   return (
     <div ref={root}>
       <Nav />

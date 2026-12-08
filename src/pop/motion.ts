@@ -151,7 +151,7 @@ export function useMotion(root: RefObject<HTMLDivElement>) {
         })
 
         // ---------- big section titles: letters jump in ----------
-        q('h2').forEach((h) => {
+        q('h2:not(.pop-sr)').forEach((h) => {
           gsap.from(h.querySelectorAll('.pop-ch'), {
             yPercent: 110,
             rotation: 12,

@@ -7,3 +7,4 @@ dist
 .vite
 .claude/
 vite.config.ts.timestamp-*.mjs
+dist-ssr

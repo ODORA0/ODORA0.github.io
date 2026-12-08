@@ -23,13 +23,22 @@ export const ABOUT = {
 
 // Photos used around the page. Each has a cut-out version (background removed, used
 // in About, Contact and the Work hover) and a small round head crop (used in the bands).
-// Files live in public/images/gallery/.
-export const PHOTOS = {
-  laugh: { cut: 'laugh-cut.webp', head: 'laugh-head.webp', alt: 'Ajal laughing, seated, in a white polo' },
-  arms: { cut: 'arms-cut.webp', head: 'arms-head.webp', alt: 'Ajal with arms crossed, in a navy zip sweater' },
-  mono: { cut: 'mono-cut.webp', head: 'mono-head.webp', alt: 'Black-and-white photo of Ajal smiling in chrome sunglasses' },
-  sky: { cut: 'sky-cut.webp', head: 'sky-head.webp', alt: 'Ajal smiling in green mirrored sunglasses' },
+// Files live in public/images/gallery/; w and h are the full cut-out's size. `sm` is a
+// 640px-wide copy for phones (make new ones with scripts/webp.sh).
+export interface Photo {
+  cut: string
+  sm?: string
+  head: string
+  w: number
+  h: number
+  alt: string
 }
+export const PHOTOS = {
+  laugh: { cut: 'laugh-cut.webp', sm: 'laugh-cut-sm.webp', head: 'laugh-head.webp', w: 1043, h: 1100, alt: 'Ajal laughing, seated, in a white polo' },
+  arms: { cut: 'arms-cut.webp', sm: 'arms-cut-sm.webp', head: 'arms-head.webp', w: 1092, h: 1300, alt: 'Ajal with arms crossed, in a navy zip sweater' },
+  mono: { cut: 'mono-cut.webp', sm: 'mono-cut-sm.webp', head: 'mono-head.webp', w: 995, h: 900, alt: 'Black-and-white photo of Ajal smiling in chrome sunglasses' },
+  sky: { cut: 'sky-cut.webp', head: 'sky-head.webp', w: 579, h: 900, alt: 'Ajal smiling in green mirrored sunglasses' },
+} satisfies Record<string, Photo>
 export type PhotoKey = keyof typeof PHOTOS
 
 // The code card in the About section, one line per entry. Each line is a list of

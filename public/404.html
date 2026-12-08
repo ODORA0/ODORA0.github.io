@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found — Ajal Odora Jonathan</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#2338ff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Familjen+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <style>
+      :root { --cobalt: #2338ff; --sun: #ffd43b; --gum: #ff6fb5; --ink: #10123a; --paper: #fff; }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100vh; min-height: 100svh;
+        display: grid; place-items: center;
+        padding: 32px 16px;
+        background: var(--cobalt); color: var(--paper);
+        font-family: 'Familjen Grotesk', system-ui, sans-serif;
+        text-align: center; overflow: hidden;
+      }
+      main { position: relative; max-width: 640px; }
+      .code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; color: var(--sun); margin-bottom: 8px; }
+      h1 {
+        font-family: 'Bagel Fat One', system-ui, sans-serif; font-weight: 400;
+        font-size: clamp(120px, 34vw, 280px); line-height: 0.9; color: var(--sun);
+      }
+      p { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.45; margin: 18px auto 36px; max-width: 32ch; }
+      a.home {
+        display: inline-block; padding: 16px 28px; border-radius: 999px;
+        background: var(--sun); color: var(--ink); text-decoration: none;
+        font-family: 'Bagel Fat One', system-ui, sans-serif; font-size: 22px;
+        border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+        transform: rotate(-3deg); transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      a.home:hover { transform: rotate(0deg) translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+      a.home:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+      .sticker {
+        position: absolute; top: -10px; right: -24px; width: 96px; height: 96px;
+        display: grid; place-items: center; border-radius: 50%;
+        background: var(--gum); color: var(--ink); font-weight: 700; font-size: 15px; line-height: 1.1;
+        transform: rotate(14deg);
+      }
+      @media (max-width: 520px) { .sticker { right: 0; top: -40px; width: 80px; height: 80px; font-size: 13px; } }
+      @media (prefers-reduced-motion: reduce) { a.home { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <span class="sticker" aria-hidden="true">oops,<br />wrong turn</span>
+      <p class="code">GET this page → 404 Not Found</p>
+      <h1>404</h1>
+      <p>There's nothing at this address. It may have moved, or the link has a typo.</p>
+      <a class="home" href="/">Back to odora0.github.io</a>
+    </main>
+  </body>
+</html>
